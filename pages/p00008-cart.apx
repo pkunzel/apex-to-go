@@ -397,26 +397,14 @@ page 8 (
             ]
         }
         behavior {
-            action: definedByDynamicAction
+            action: triggerAction
         }
         serverSideCondition {
             type: itemIsNotNullAndNotZero
             item: SHOPPING_CART_ITEMS
         }
-    )
 
-    dynamicAction clear-cart (
-        name: Clear Cart
-        execution {
-            sequence: 30
-        }
-        when {
-            event: click
-            selectionType: button
-            button: @clear
-        }
-
-        action native-confirm (
+        triggerAction native-confirm (
             action: confirm
             settings {
                 message: Confirm to clear the cart
@@ -425,18 +413,16 @@ page 8 (
             }
             execution {
                 sequence: 10
-                fireOnInit: false
             }
         )
 
-        action native-submit-page (
+        triggerAction native-submit-page (
             action: submitPage
             settings {
                 requestButtonName: CLEAR
             }
             execution {
                 sequence: 20
-                fireOnInit: false
             }
         )
 

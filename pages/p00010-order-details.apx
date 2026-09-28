@@ -427,22 +427,10 @@ page 10 (
             icon: fa-cutlery
         }
         behavior {
-            action: definedByDynamicAction
-        }
-    )
-
-    dynamicAction share-application (
-        name: Share Application
-        execution {
-            sequence: 10
-        }
-        when {
-            event: click
-            selectionType: button
-            button: @invite-friends
+            action: triggerAction
         }
 
-        action native-share (
+        triggerAction native-share (
             action: share
             settings {
                 title: Invite Friends
@@ -454,7 +442,6 @@ page 10 (
             }
             execution {
                 sequence: 10
-                fireOnInit: false
             }
         )
 

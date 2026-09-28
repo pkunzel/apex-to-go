@@ -79,7 +79,6 @@ app APEXTOGO (
         accessibleReadOnlyItems: false
     }
     advanced {
-        modernizeApp: true
         copyrightBanner:
             ```
             Name: #APP_NAME#

@@ -312,8 +312,19 @@ page 7 (
             ]
         }
         behavior {
-            action: definedByDynamicAction
+            action: triggerAction
         }
+
+        triggerAction native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: apex.items.P7_QUANTITY.setValue( parseInt( apex.items.P7_QUANTITY.value ) + 1 )
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
     )
 
     button add-cart (
@@ -365,13 +376,36 @@ page 7 (
             ]
         }
         behavior {
-            action: definedByDynamicAction
+            action: triggerAction
             databaseAction: delete
         }
         serverSideCondition {
             type: expression
             plsqlExpression: sample_restaurant_manage_orders.item_quantity( p_item_id => :P7_ITEM_ID ) > 0
         }
+
+        triggerAction native-confirm (
+            action: confirm
+            settings {
+                message: Confirm to remove from cart
+                style: warning
+                confirmLabel: Confirm
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+        triggerAction native-submit-page (
+            action: submitPage
+            settings {
+                requestButtonName: DELETE
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
     )
 
     button edit (
@@ -416,8 +450,24 @@ page 7 (
             icon: fa-share-alt
         }
         behavior {
-            action: definedByDynamicAction
+            action: triggerAction
         }
+
+        triggerAction native-share (
+            action: share
+            settings {
+                title: &P7_ITEM_NAME.
+                text: I recommend this: &P7_ITEM_DESCRIPTION.
+                type: url
+                url: {
+                    page: 1
+                }
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
     )
 
     button substract (
@@ -445,119 +495,16 @@ page 7 (
             ]
         }
         behavior {
-            action: definedByDynamicAction
-        }
-    )
-
-    dynamicAction add-action (
-        name: Add Action
-        execution {
-            sequence: 80
-        }
-        when {
-            event: click
-            selectionType: button
-            button: @add
+            action: triggerAction
         }
 
-        action native-javascript-code (
-            action: executeJsCode
-            settings {
-                jsCode: apex.items.P7_QUANTITY.setValue( parseInt( apex.items.P7_QUANTITY.value ) + 1 )
-            }
-            execution {
-                sequence: 10
-                fireOnInit: false
-            }
-        )
-
-    )
-
-    dynamicAction confirm-delete (
-        name: Confirm Delete
-        execution {
-            sequence: 60
-        }
-        when {
-            event: click
-            selectionType: button
-            button: @delete
-        }
-
-        action native-confirm (
-            action: confirm
-            settings {
-                message: Confirm to remove from cart
-                style: warning
-                confirmLabel: Confirm
-            }
-            execution {
-                sequence: 10
-                fireOnInit: false
-            }
-        )
-
-        action native-submit-page (
-            action: submitPage
-            settings {
-                requestButtonName: DELETE
-            }
-            execution {
-                sequence: 20
-                fireOnInit: false
-            }
-        )
-
-    )
-
-    dynamicAction share-page (
-        name: Share Page
-        execution {
-            sequence: 30
-        }
-        when {
-            event: click
-            selectionType: button
-            button: @share
-        }
-
-        action native-share (
-            action: share
-            settings {
-                title: &P7_ITEM_NAME.
-                text: I recommend this: &P7_ITEM_DESCRIPTION.
-                type: url
-                url: {
-                    page: 1
-                }
-            }
-            execution {
-                sequence: 10
-                fireOnInit: false
-            }
-        )
-
-    )
-
-    dynamicAction substract-action (
-        name: Substract Action
-        execution {
-            sequence: 70
-        }
-        when {
-            event: click
-            selectionType: button
-            button: @substract
-        }
-
-        action native-javascript-code (
+        triggerAction native-javascript-code (
             action: executeJsCode
             settings {
                 jsCode: apex.items.P7_QUANTITY.setValue( Math.max ( parseInt( apex.items.P7_QUANTITY.value ) - 1, 1 ) )
             }
             execution {
                 sequence: 10
-                fireOnInit: false
             }
         )
 

@@ -224,7 +224,7 @@ page 4 (
         }
         subtitle {
             advancedFormatting: true
-            htmlExpression: {if !=DELIVERY_FEE/}Free Delivery{else/}$&DELIVERY_FEE. Delivery Fee{endif/} &bull; &DELIVERY_TIME. min
+            htmlExpression: "{if !=DELIVERY_FEE/}Free Delivery{else/}$&DELIVERY_FEE. Delivery Fee{endif/} &bull; &DELIVERY_TIME. min"
         }
         iconAndBadge {
             badgeColumn: RATING
@@ -314,7 +314,7 @@ page 4 (
         }
         subtitle {
             advancedFormatting: true
-            htmlExpression: {if !=DELIVERY_FEE/}Free Delivery{else/}$&DELIVERY_FEE. Delivery Fee{endif/} &bull; &DELIVERY_TIME. min
+            htmlExpression: "{if !=DELIVERY_FEE/}Free Delivery{else/}$&DELIVERY_FEE. Delivery Fee{endif/} &bull; &DELIVERY_TIME. min"
         }
         iconAndBadge {
             badgeColumn: RATING
@@ -428,7 +428,7 @@ page 4 (
         }
         subtitle {
             advancedFormatting: true
-            htmlExpression: {if !=DELIVERY_FEE/}Free Delivery{else/}$&DELIVERY_FEE. Delivery Fee{endif/} &bull; &DELIVERY_TIME. min
+            htmlExpression: "{if !=DELIVERY_FEE/}Free Delivery{else/}$&DELIVERY_FEE. Delivery Fee{endif/} &bull; &DELIVERY_TIME. min"
         }
         iconAndBadge {
             badgeColumn: RATING
@@ -570,7 +570,7 @@ page 4 (
         }
         subtitle {
             advancedFormatting: true
-            htmlExpression: {if !=DELIVERY_FEE/}Free Delivery{else/}$&DELIVERY_FEE. Delivery Fee{endif/} &bull; &DELIVERY_TIME. min
+            htmlExpression: "{if !=DELIVERY_FEE/}Free Delivery{else/}$&DELIVERY_FEE. Delivery Fee{endif/} &bull; &DELIVERY_TIME. min"
         }
         iconAndBadge {
             badgeColumn: RATING
@@ -638,12 +638,23 @@ page 4 (
             icon: fa-search
         }
         behavior {
-            action: definedByDynamicAction
+            action: triggerAction
             executeValidations: false
         }
         advanced {
             htmlDomId: SEARCH
         }
+
+        triggerAction native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: apex.actions.invoke( 'open-search' );
+            }
+            execution {
+                sequence: 40
+            }
+        )
+
     )
 
     button show-all-delivery-free (
@@ -740,30 +751,6 @@ page 4 (
             }
             warnOnUnsavedChanges: doNotCheck
         }
-    )
-
-    dynamicAction open-search-region (
-        name: Open Search Region
-        execution {
-            sequence: 40
-        }
-        when {
-            event: click
-            selectionType: button
-            button: @search
-        }
-
-        action native-javascript-code (
-            action: executeJsCode
-            settings {
-                jsCode: apex.actions.invoke( 'open-search' );
-            }
-            execution {
-                sequence: 40
-                fireOnInit: false
-            }
-        )
-
     )
 
 )
